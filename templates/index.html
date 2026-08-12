@@ -22,6 +22,7 @@
         <a href="#about">about.md</a>
         <a href="#experience">experience/</a>
         <a href="#certifications">certifications/</a>
+        <a href="#sideprojects">sideprojects/</a>
         <a href="#contact">contact.sh</a>
       </nav>
     </header>
@@ -78,6 +79,22 @@
             <li class="cert-card">
               <span class="cert-tag">credentials/{{ loop.index }}:</span>
               <span class="cert-name">{{ cert }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+
+      <!-- SIDEPROJECTS -->
+      <section class="block" id="sideprojects">
+        <div class="cmd"><span class="prompt">{{ profile.handle }}:~$</span> find ./sideprojects -maxdepth 1 -type l</div>
+        <div class="output">
+          <ul class="project-grid">
+            {% for project in sideprojects %}
+            <li class="project-card">
+              <span class="project-tag">sideprojects/{{ loop.index }}:</span>
+              <a class="project-name" href="{{ project.url }}" target="_blank" rel="noopener">{{ project.name }}</a>
+              <p class="project-desc">{{ project.desc }}</p>
             </li>
             {% endfor %}
           </ul>

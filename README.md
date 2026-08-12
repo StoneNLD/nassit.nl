@@ -18,8 +18,9 @@ nassit-flask/
 
 ## Content aanpassen
 
-Open `app.py`. Bovenin staan `PROFILE`, `EXPERIENCE`, `CERTIFICATIONS` en
-`CONTACT` als gewone Python dicts/lijsten. Nieuwe werkervaring toevoegen is
+Open `app.py`. Bovenin staan `PROFILE`, `EXPERIENCE`, `SIDEPROJECTS`,
+`CERTIFICATIONS` en `CONTACT` als gewone Python dicts/lijsten. Nieuwe
+werkervaring toevoegen is
 bijvoorbeeld:
 
 ```python

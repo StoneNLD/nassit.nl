@@ -39,6 +39,24 @@ EXPERIENCE = [
     },
 ]
 
+SIDEPROJECTS = [
+    {
+        "name": "Dailystuffnow",
+        "url": "https://dailystuffnow.com",
+        "desc": "Sideproject met een dagelijkse selectie van interessante onderwerpen en ontdekkingen.",
+    },
+    {
+        "name": "DailyProductNow",
+        "url": "https://dailyproductnow.com",
+        "desc": "Platform waarop ik producten en ideeen uitlicht die het ontdekken waard zijn.",
+    },
+    {
+        "name": "Kindermopjes",
+        "url": "https://kindermopjes.nl",
+        "desc": "Nederlandse verzameling met kindvriendelijke mopjes voor thuis, school en onderweg.",
+    },
+]
+
 CERTIFICATIONS = [
     "Microsoft Certified: Azure Solutions Architect Expert",
     "Certified Kubernetes Administrator (CKA)",
@@ -62,6 +80,7 @@ def index():
         "index.html",
         profile=PROFILE,
         experience=EXPERIENCE,
+        sideprojects=SIDEPROJECTS,
         certifications=CERTIFICATIONS,
         contact=CONTACT,
     )

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ profile.handle }} — {{ profile.title }}</title>
+  <meta name="description" content="{{ profile.name }} — {{ profile.title }}. {{ profile.stack | join(' · ') }}.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="crt-frame">
+    <header class="titlebar">
+      <div class="dots" aria-hidden="true">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+      </div>
+      <div class="titlebar-path">{{ profile.handle }}:~</div>
+      <nav class="titlebar-nav" aria-label="Secties">
+        <a href="#about">about.md</a>
+        <a href="#experience">experience/</a>
+        <a href="#certifications">certifications/</a>
+        <a href="#contact">contact.sh</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="prompt-line">
+          <span class="prompt">{{ profile.handle }}:~$</span>
+          <span class="typed" id="typed-cmd"></span><span class="cursor" aria-hidden="true">▌</span>
+        </div>
+        <div class="hero-output" id="hero-output" hidden>
+          <h1>{{ profile.name }}</h1>
+          <p class="hero-role">{{ profile.title }}</p>
+          <ul class="stack-list" aria-label="Technologiestack">
+            {% for tech in profile.stack %}
+            <li>{{ tech }}</li>
+            {% endfor %}
+          </ul>
+          <a class="btn" href="#contact">./contact.sh --run</a>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="block" id="about">
+        <div class="cmd"><span class="prompt">{{ profile.handle }}:~$</span> cat about.md</div>
+        <div class="output prose">
+          <p>{{ profile.bio }}</p>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="block" id="experience">
+        <div class="cmd"><span class="prompt">{{ profile.handle }}:~$</span> ls -la ./experience/</div>
+        <div class="output">
+          <ul class="dir-listing">
+            {% for job in experience %}
+            <li class="dir-entry">
+              <span class="perm">drwxr-xr-x</span>
+              <span class="entry-name">{{ job.org }}</span>
+              <span class="entry-desc">{{ job.desc }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS -->
+      <section class="block" id="certifications">
+        <div class="cmd"><span class="prompt">{{ profile.handle }}:~$</span> grep -r "certified" ~/credentials</div>
+        <div class="output">
+          <ul class="cert-grid">
+            {% for cert in certifications %}
+            <li class="cert-card">
+              <span class="cert-tag">credentials/{{ loop.index }}:</span>
+              <span class="cert-name">{{ cert }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="block" id="contact">
+        <div class="cmd"><span class="prompt">{{ profile.handle }}:~$</span> ./contact.sh</div>
+        <div class="output">
+          <ul class="contact-list">
+            <li><span class="key">email</span><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></li>
+            <li><span class="key">phone</span><a href="tel:{{ contact.phone | replace('-', '') }}">{{ contact.phone }}</a></li>
+            <li><span class="key">linkedin</span><a href="{{ contact.linkedin }}" target="_blank" rel="noopener">{{ contact.linkedin }}</a></li>
+            <li><span class="key">github</span><a href="{{ contact.github }}" target="_blank" rel="noopener">{{ contact.github }}</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="cmd"><span class="prompt">{{ profile.handle }}:~$</span> echo $STATUS</div>
+      <div class="output"><p>&copy; <span id="year"></span> {{ profile.name }} — beschikbaar voor opdrachten.</p></div>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

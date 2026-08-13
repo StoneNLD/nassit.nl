@@ -55,6 +55,11 @@ SIDEPROJECTS = [
         "url": "https://kindermopjes.nl",
         "desc": "Nederlandse verzameling met kindvriendelijke mopjes voor thuis, school en onderweg.",
     },
+        {
+        "name": "Imkerswezep",
+        "url": "https://imkerswezep.nl",
+        "desc": "Website voor de Imkersvereninging Hattem-Wezep-Oldebroek",
+    },
 ]
 
 CERTIFICATIONS = [
